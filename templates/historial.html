@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h3 class="mb-4">Historial de Movimientos</h3>
+
+<a href="/" class="btn btn-secondary mb-3">Volver</a>
+
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Material</th>
+                    <th>Tipo</th>
+                    <th>Cantidad</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mov in movimientos %}
+                <tr>
+                    <td>{{ mov.nombre }}</td>
+                    <td>{{ mov.tipo_movimiento }}</td>
+                    <td>{{ mov.cantidad }}</td>
+                    <td>{{ mov.fecha }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<div class="card shadow col-md-6 mx-auto">
+    <div class="card-body">
+        <h3 class="mb-4">Agregar Material</h3>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label>Nombre</label>
+                <input type="text" name="nombre" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Tipo</label>
+                <input type="text" name="tipo" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Cantidad</label>
+                <input type="number" name="cantidad" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="/" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

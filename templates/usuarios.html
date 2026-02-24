@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h3 class="mb-4">Gestión de Usuarios</h3>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form method="POST" action="/crear_usuario">
+            <div class="row">
+                <div class="col">
+                    <input type="text" name="username" class="form-control" placeholder="Usuario" required>
+                </div>
+                <div class="col">
+                    <input type="password" name="password" class="form-control" placeholder="Contraseña" required>
+                </div>
+                <div class="col">
+                    <select name="rol" class="form-control">
+                        <option value="operador">Operador</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <button class="btn btn-success">Crear</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in usuarios %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.rol }}</td>
+                    <td>
+                        {% if user.username != "admin" %}
+                        <a href="/eliminar_usuario/{{ user.id }}" class="btn btn-danger btn-sm">Eliminar</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

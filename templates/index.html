@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col">
+        <div class="card text-bg-primary shadow">
+            <div class="card-body">
+                <h6>Total Materiales</h6>
+                <h3>{{ total_materiales }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card text-bg-success shadow">
+            <div class="card-body">
+                <h6>Total en Stock</h6>
+                <h3>{{ total_stock }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <!-- Buscador -->
+    <form method="GET" class="w-50">
+        <input type="text" name="buscar" class="form-control" placeholder="Buscar material...">
+    </form>
+
+    <!-- Botones -->
+    <div class="d-flex gap-2">
+
+        {% if session.rol == "admin" %}
+        <a href="/usuarios" class="btn btn-warning">Usuarios</a>
+        {% endif %}
+
+        <a href="/historial" class="btn btn-dark">Historial</a>
+        <a href="/agregar" class="btn btn-primary">Agregar</a>
+
+    </div>
+
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Cantidad</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for material in materiales %}
+                <tr>
+                    <td>{{ material.nombre }}</td>
+                    <td>{{ material.tipo }}</td>
+                    <td>{{ material.cantidad }}</td>
+                    <td>
+                        {% if material.cantidad < 5 %}
+                        <span class="badge bg-danger">Stock Bajo</span>
+                        {% else %}
+                        <span class="badge bg-success">Disponible</span>
+                        {% endif %}
+                    </td>
+                    <td>
+
+                        <!-- Entrada -->
+                        <form action="/movimiento/{{ material.id }}/entrada" method="POST" style="display:inline;">
+                            <input type="number" name="cantidad" placeholder="+" style="width:60px;" required>
+                            <button class="btn btn-success btn-sm">+</button>
+                        </form>
+
+                        <!-- Salida -->
+                        <form action="/movimiento/{{ material.id }}/salida" method="POST" style="display:inline;">
+                            <input type="number" name="cantidad" placeholder="-" style="width:60px;" required>
+                            <button class="btn btn-secondary btn-sm">-</button>
+                        </form>
+
+                        <a href="/editar/{{ material.id }}" class="btn btn-warning btn-sm">Editar</a>
+
+                        {% if session.rol == "admin" %}
+                        <a href="/eliminar/{{ material.id }}" class="btn btn-danger btn-sm">Eliminar</a>
+                        {% endif %}
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
